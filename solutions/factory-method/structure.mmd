@@ -1,0 +1,8 @@
+classDiagram
+  Button <|-- WindowsButton
+  Button <|-- HtmlButton
+  Dialog <|-- WindowsDialog
+  Dialog <|-- WebDialog
+  Dialog ..> Button : creates
+  WindowsDialog ..> WindowsButton
+  WebDialog ..> HtmlButton

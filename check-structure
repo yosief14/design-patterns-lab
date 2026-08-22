@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+EXERCISE="${1:-factory-method}"
+
+if [[ "$EXERCISE" != /* ]]; then
+  EXERCISE="$ROOT/$EXERCISE"
+fi
+
+exec mvn -f "$ROOT/pom.xml" -pl structure-check -q exec:java -Dexec.args="$EXERCISE"

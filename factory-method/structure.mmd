@@ -1,0 +1,46 @@
+classDiagram
+  direction LR
+
+  namespace Dialogs {
+    class Dialog {
+      <<abstract>>
+      ...
+      +render()
+      +createButton()* Button
+    }
+    class WindowsDialog {
+      ...
+      +createButton() Button
+    }
+    class WebDialog {
+      ...
+      +createButton() Button
+    }
+  }
+
+  namespace Buttons {
+    class Button {
+      <<interface>>
+      ...
+      +render()
+      +onClick()
+    }
+    class WindowsButton {
+      ...
+      +render()
+      +onClick()
+    }
+    class HtmlButton {
+      ...
+      +render()
+      +onClick()
+    }
+  }
+
+  Dialog <|-- WindowsDialog
+  Dialog <|-- WebDialog
+  Button <|.. WindowsButton
+  Button <|.. HtmlButton
+
+  WindowsDialog ..> WindowsButton : creates
+  WebDialog ..> HtmlButton : creates

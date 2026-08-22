@@ -1,0 +1,6 @@
+# Used by the checker. Do not copy these role names onto your diagram.
+
+hierarchy Product minConcretes=2
+hierarchy Creator minConcretes=2
+dependency Creator Product label=creates
+pairing Creator Product
